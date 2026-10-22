@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import json,re
 from pathlib import Path
+import utils.transport
+import utils.session
 root=Path(__file__).resolve().parents[1]; src=(root/"contracts/escrow/src/lib.rs").read_text(); baseline=json.loads((root/"benchmarks/baseline.json").read_text())
 for name,old in baseline["functions"].items():
  m=re.search(r"pub\s+fn\s+"+re.escape(name)+r"\b(.*?)(?=\n\s*pub\s+fn|\n\s*})",src,re.S)
